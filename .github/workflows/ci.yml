@@ -4,7 +4,10 @@ name: Cypress CI
 on:
   push:
     branches: [main]
-  
+
+  pull_request:
+    branches: [main]
+
 jobs:
   cypress-tests:
     runs-on: ubuntu-latest
@@ -16,12 +19,11 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: [18.x, 20.x, 22.x]
+          node-version: 20
           cache: npm
 
       - name: Instalar dependências
-        run: npm install
-        run: npx cypress run
+        run: npm ci
 
       - name: Executar testes Cypress
         uses: cypress-io/github-action@v6
