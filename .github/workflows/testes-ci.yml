@@ -29,11 +29,10 @@ jobs:
       - name: Executar testes Cypress
         uses: cypress-io/github-action@v6
 
-      - name: Gerar relat´rio Allure
+      - name: Gerar relatório Allure
         run: npm run report:generate
 
       - name: Publicar Relatório no GitHub Pages
-      - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
