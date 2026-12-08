@@ -4,6 +4,7 @@ name: Cypress CI
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
   pull_request:
     branches: [main]
@@ -36,6 +37,6 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          publish_dir: ./allure-report
 
         
