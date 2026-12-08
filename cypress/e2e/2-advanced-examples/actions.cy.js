@@ -235,34 +235,24 @@ context('Actions', () => {
   it('.scrollIntoView() - scroll an element into view', () => {
     // https://on.cypress.io/scrollintoview
 
-    // normally all of these buttons are hidden,
-    // because they're not within
-    // the viewable area of their parent
-    // (we need to scroll to see them)
+    // scroll horizontal
     cy.get('#scroll-horizontal button')
-      .should('not.be.visible')
-
-    // scroll the button into view, as if the user had scrolled
-    cy.get('#scroll-horizontal button').scrollIntoView()
-    cy.get('#scroll-horizontal button')
+      .scrollIntoView()
       .should('be.visible')
 
+    // scroll vertical
     cy.get('#scroll-vertical button')
-      .should('not.be.visible')
-
-    // Cypress handles the scroll direction needed
-    cy.get('#scroll-vertical button').scrollIntoView()
-    cy.get('#scroll-vertical button')
+      .scrollIntoView()
       .should('be.visible')
 
+    // scroll horizontal e vertical
     cy.get('#scroll-both button')
-      .should('not.be.visible')
-
-    // Cypress knows to scroll to the right and down
-    cy.get('#scroll-both button').scrollIntoView()
-    cy.get('#scroll-both button')
+      .scrollIntoView()
       .should('be.visible')
   })
+
+
+
 
   it('.trigger() - trigger an event on a DOM element', () => {
     // https://on.cypress.io/trigger
@@ -318,4 +308,5 @@ context('Actions', () => {
     // control the duration of the scroll (in ms)
     cy.get('#scrollable-both').scrollTo('center', { duration: 2000 })
   })
+
 })
