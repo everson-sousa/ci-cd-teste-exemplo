@@ -1,0 +1,1 @@
+{"id":"03b5fc7f23770345e2cd4e68362e6670.d41d8cd98f00b204e9800998ecf8427e","fullName":"ci-cd-teste-exemplo:cypress/e2e/2-advanced-examples/actions.cy.js#cy.scrollTo() - scroll the window or element to a position","name":"cy.scrollTo() - scroll the window or element to a position","status":"broken","testResultsByEnv":{"default":"ed52406753f33262075036e678b602d2"}}
