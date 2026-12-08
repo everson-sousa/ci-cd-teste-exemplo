@@ -26,6 +26,12 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Verificar versões
+        run: |
+          node --version
+          npm --version
+          npx cypress --version
+
       - name: Executar testes Cypress
         uses: cypress-io/github-action@v6
 
